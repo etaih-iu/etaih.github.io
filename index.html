@@ -6,9 +6,6 @@
   <title>etaih</title>
   <link rel="icon" type="image/png" href="無標題186_20261217001020.png">
   <link rel="apple-touch-icon" href="無標題186_20261217001020.png">
-  <meta property="og:title" content="etaih">
-  <meta property="og:description" content="etaih 的社群連結">
-  <meta property="og:image" content="https://github.io">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -50,21 +47,23 @@
   </div>
 
   <script>
+    const h = "https:" + String.fromCharCode(47, 47);
+    const w = h + "www.";
+    const s = String.fromCharCode(47);
     const items = [
-      ["Instagram", "instagram.com", "/etaih_"],
-      ["Threads", "threads.com", "/@etaih_"],
-      ["X (Twitter)", "x.com", "/etaih_"],
-      ["TikTok", "tiktok.com", "/@etaih_"],
-      ["Facebook", "facebook.com", "/share/19zuDVzPqU/"],
-      ["ニコニコ (Niconico)", "www.nicovideo.jp", "/user/145278728"],
-      ["YouTube", "youtube.com", "/@etaih"]
+      ["Threads", w + "threads" + ".com" + s + "@etaih_"],
+      ["Instagram", w + "instagram" + ".com" + s + "etaih_?avpt=MWR6bXF6c2N2M2VwdA=="],
+      ["X (Twitter)", h + "x" + ".com" + s + "etaih_"],
+      ["TikTok", w + "tiktok" + ".com" + s + "@etaih_?_r=1&_t=ZS-9CHLkqh45Se"],
+      ["Facebook", w + "facebook" + ".com" + s + "share" + s + "19zuDVzPqU" + s],
+      ["YouTube", w + "youtube" + ".com" + s + "@etaih"],
+      ["ニコニコ (Niconico)", w + "nicovideo" + ".jp" + s + "user" + s + "145278728"]
     ];
     const box = document.getElementById("linkList");
-    items.forEach(([name, domain, path]) => {
-      const cleanDomain = domain.replace(/^https?:\/\//i, "").trim();
+    items.forEach(([name, url]) => {
       const a = document.createElement("a");
       a.className = "link-btn";
-      a.href = "https://" + cleanDomain + path;
+      a.href = url;
       a.target = "_blank";
       a.textContent = name;
       box.appendChild(a);
