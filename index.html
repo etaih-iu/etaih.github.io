@@ -51,19 +51,20 @@
 
   <script>
     const items = [
-      ["Instagram", "https://instagram.com", "/etaih_"],
-      ["Threads", "https://threads.com", "/@etaih_"],
+      ["Instagram", "instagram.com", "/etaih_"],
+      ["Threads", "threads.com", "/@etaih_"],
       ["X (Twitter)", "x.com", "/etaih_"],
-      ["TikTok", "https://tiktok.com", "/@etaih_"],
-      ["Facebook", "https://facebook.com", "/share/19zuDVzPqU/"],
+      ["TikTok", "tiktok.com", "/@etaih_"],
+      ["Facebook", "facebook.com", "/share/19zuDVzPqU/"],
       ["ニコニコ (Niconico)", "www.nicovideo.jp", "/user/145278728"],
-      ["YouTube", "https://youtube.com", "/@etaih"]
+      ["YouTube", "youtube.com", "/@etaih"]
     ];
     const box = document.getElementById("linkList");
     items.forEach(([name, domain, path]) => {
+      const cleanDomain = domain.replace(/^https?:\/\//i, "").trim();
       const a = document.createElement("a");
       a.className = "link-btn";
-      a.href = "https://" + domain + path;
+      a.href = "https://" + cleanDomain + path;
       a.target = "_blank";
       a.textContent = name;
       box.appendChild(a);
