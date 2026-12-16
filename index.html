@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="無標題186_20261217001020.png">
   <meta property="og:title" content="etaih">
   <meta property="og:description" content="etaih 的社群連結">
-  <meta property="og:image" content="https:// etaih-iu.github.io/etaih.github.io/無標題186_20261217001020.png">
+  <meta property="og:image" content="https://github.io">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -46,15 +46,28 @@
     <img src="無標題186_20261217001020.png" alt="etaih" class="avatar">
     <h1>etaih</h1>
     <p class="bio">etaih 的社群連結</p>
-    <div class="links">
-      <a class="link-btn" href="https:// https://instagram.com_" target="_blank">Instagram</a>
-      <a class="link-btn" href="https:// https://threads.com_" target="_blank">Threads</a>
-      <a class="link-btn" href="https:// https://x.com_" target="_blank">X (Twitter)</a>
-      <a class="link-btn" href="https:// https://tiktok.com_" target="_blank">TikTok</a>
-      <a class="link-btn" href="https:// https://facebook.com" target="_blank">Facebook</a>
-      <a class="link-btn" href="https:// www.nicovideo.jp/user/145278728" target="_blank">ニコニコ (Niconico)</a>
-      <a class="link-btn" href="https:// https://youtube.com" target="_blank">YouTube</a>
-    </div>
+    <div class="links" id="linkList"></div>
   </div>
+
+  <script>
+    const items = [
+      ["Instagram", "https://instagram.com", "/etaih_"],
+      ["Threads", "https://threads.com", "/@etaih_"],
+      ["X (Twitter)", "x.com", "/etaih_"],
+      ["TikTok", "https://tiktok.com", "/@etaih_"],
+      ["Facebook", "https://facebook.com", "/share/19zuDVzPqU/"],
+      ["ニコニコ (Niconico)", "www.nicovideo.jp", "/user/145278728"],
+      ["YouTube", "https://youtube.com", "/@etaih"]
+    ];
+    const box = document.getElementById("linkList");
+    items.forEach(([name, domain, path]) => {
+      const a = document.createElement("a");
+      a.className = "link-btn";
+      a.href = "https://" + domain + path;
+      a.target = "_blank";
+      a.textContent = name;
+      box.appendChild(a);
+    });
+  </script>
 </body>
 </html>
